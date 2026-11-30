@@ -259,6 +259,20 @@ const scannerData = {
     labLabel: "Assembly video",
     labHeader: "🎬 Assembly video",
     labDesc: "Watch the mini boat go together, step by step. Press Play to hear the instructions."
+  },
+  "transferofenergy": {
+    title: "Transfer of energy",
+    manualUrl: "",
+    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
+    explainerVideo: "",
+    extraVideo: ""
+  },
+  "resistors": {
+    title: "Resistors",
+    manualUrl: "",
+    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
+    explainerVideo: "",
+    extraVideo: ""
   }
 };
 
