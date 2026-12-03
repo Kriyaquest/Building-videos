@@ -270,7 +270,7 @@ const scannerData = {
   "resistors": {
     title: "Resistors",
     manualUrl: "",
-    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
+    buildVideo: "https://youtu.be/ts4lakKlitw",
     explainerVideo: "",
     extraVideo: ""
   }
