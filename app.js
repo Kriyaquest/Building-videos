@@ -392,6 +392,21 @@ function renderAnswers(list) {
 
 answersAllBtn.addEventListener('click', () => setAnswersShowAll(!answersShowAll));
 
+/** Topics page: one big link per topic, each opening its own page. */
+function renderTopics(topics) {
+  activitiesList.innerHTML = "";
+  const hint = makeEl('p', 'activities-hint', `${topics.length} topics · tap one to start`);
+  activitiesList.appendChild(hint);
+  topics.forEach((topic, i) => {
+    const link = makeEl('a', 'tab-button activity-head');
+    link.href = `/${topic.code}`;
+    const text = makeEl('span', 'tab-button-text');
+    text.append(makeEl('span', 'tab-subtitle', `Topic ${i + 1}`), makeEl('span', 'tab-title', topic.label));
+    link.append(makeEl('span', 'tab-button-icon', String(i + 1)), text);
+    activitiesList.appendChild(link);
+  });
+}
+
 /**
  * Dynamic layout builder based on dataset schema
  */
@@ -402,12 +417,19 @@ function renderPage(item) {
   experimentTitle.textContent = item.title;
   document.title = `${item.title} | Kriya Quest Scanner`;
 
-  // Activities pages replace the three-button layout
+  // Activities and topics pages replace the three-button layout
   const activities = Array.isArray(item.activities) ? item.activities : [];
-  document.getElementById('buttonsGrid').classList.toggle('hidden', activities.length > 0);
-  document.querySelector('.accordions-container').classList.toggle('hidden', activities.length > 0);
-  activitiesList.classList.toggle('hidden', activities.length === 0);
+  const topics = Array.isArray(item.topics) ? item.topics : [];
+  const ownList = activities.length > 0 || topics.length > 0;
+  document.getElementById('buttonsGrid').classList.toggle('hidden', ownList);
+  document.querySelector('.accordions-container').classList.toggle('hidden', ownList);
+  activitiesList.classList.toggle('hidden', !ownList);
   if (activities.length) renderActivities(activities);
+  else if (topics.length) renderTopics(topics);
+
+  const backLink = document.getElementById('backLink');
+  backLink.classList.toggle('hidden', !item.parent);
+  if (item.parent) backLink.href = `/${item.parent}`;
 
   // 2. Setup Manual Button (Dynamic)
   if (item.manualUrl && item.manualUrl.trim() !== "") {
@@ -674,6 +696,8 @@ async function initializeApp() {
       explainerIcon: item.explainerIcon,
       extraIcon: item.extraIcon,
       activities: item.activities,
+      topics: item.topics,
+      parent: item.parent,
       answers: item.answers,
       answersLabel: item.answersLabel,
       lab: item.lab,

@@ -222,12 +222,33 @@ const scannerData = {
     explainerVideo: "",
     extraVideo: ""
   },
+  // This link is printed on the QR code: it shows one button per topic.
   "electriccircuits": {
+    title: "Circuits, lens and mirrors",
+    manualUrl: "",
+    buildVideo: "",
+    explainerVideo: "",
+    extraVideo: "",
+    topics: [
+      { label: "Electric circuits", code: "circuits" },
+      { label: "Lens and mirrors", code: "lensandmirrors" }
+    ]
+  },
+  "lensandmirrors": {
+    title: "Lens and mirrors",
+    manualUrl: "",
+    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
+    explainerVideo: "",
+    extraVideo: "",
+    parent: "electriccircuits"
+  },
+  "circuits": {
     title: "Electric Circuits & Conductors",
     manualUrl: "",
     buildVideo: "",
     explainerVideo: "",
     extraVideo: "",
+    parent: "electriccircuits",
     activities: [
       { name: "Light up home activity", build: "https://youtu.be/PDHwbD1MNz0", explain: "https://youtu.be/Cy5zy3rht2c" },
       { name: "Simple circuit and conductivity", build: "https://youtu.be/yyydrEPebtI", explain: "https://youtu.be/pG3B5QOi0VA" },
