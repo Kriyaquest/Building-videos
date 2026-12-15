@@ -284,7 +284,7 @@ const scannerData = {
   "transferofenergy": {
     title: "Transfer of energy",
     manualUrl: "",
-    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
+    buildVideo: "https://youtu.be/nCkCJw7gC5c",
     explainerVideo: "",
     extraVideo: ""
   },
