@@ -931,6 +931,20 @@ body.dark .activity-head.active {
   transition: var(--transition-smooth);
 }
 
+/* Series chapters: the lesson file fills the row (less side padding than a video row) */
+.series-row .accordion-box.expanded .accordion-inner {
+  padding: 10px;
+}
+
+.series-frame {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 92vw, 520px);
+  border: 0;
+  border-radius: var(--border-radius-md);
+  background: #050816;
+}
+
 .seg-btn svg {
   width: 18px;
   height: 18px;

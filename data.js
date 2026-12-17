@@ -237,10 +237,26 @@ const scannerData = {
   "lensandmirrors": {
     title: "Lens and mirrors",
     manualUrl: "",
-    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
+    buildVideo: "",
     explainerVideo: "",
     extraVideo: "",
-    parent: "electriccircuits"
+    parent: "electriccircuits",
+    // Two tabs, 4 chapters each. Same narration in both; only the pictures differ.
+    // src = page under /labs/ (self-contained lesson file from the co-founder).
+    series: [
+      { tab: "Manual based", parts: [
+        { name: "Meet your light lab", src: "lensandmirrors/manual/video1.html" },
+        { name: "Steering a laser beam", src: "lensandmirrors/manual/video2.html" },
+        { name: "The upside-down flame", src: "lensandmirrors/manual/video3.html" },
+        { name: "The mirror that makes pictures", src: "lensandmirrors/manual/video4.html" }
+      ] },
+      { tab: "Explainer", parts: [
+        { name: "Meet your light lab", src: "lensandmirrors/digital/video1.html" },
+        { name: "Steering a laser beam", src: "lensandmirrors/digital/video2.html" },
+        { name: "The upside-down flame", src: "lensandmirrors/digital/video3.html" },
+        { name: "The mirror that makes pictures", src: "lensandmirrors/digital/video4.html" }
+      ] }
+    ]
   },
   "circuits": {
     title: "Electric Circuits & Conductors",

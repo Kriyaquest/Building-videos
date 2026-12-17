@@ -392,6 +392,73 @@ function renderAnswers(list) {
 
 answersAllBtn.addEventListener('click', () => setAnswersShowAll(!answersShowAll));
 
+/**
+ * Series: data has `series: [{ tab, parts: [{ name, src }] }]`. Two tabs, each listing its
+ * chapters as rows; a row opens a self-contained lesson page from /labs/ in a frame.
+ * Only one chapter is loaded at a time: closing a row or switching tab unloads it (stops sound).
+ */
+let openSeriesRow = null;
+
+function setSeriesRowOpen(r, open) {
+  if (open && openSeriesRow && openSeriesRow !== r) setSeriesRowOpen(openSeriesRow, false);
+  r.box.classList.toggle('expanded', open);
+  r.head.classList.toggle('active', open);
+  r.head.setAttribute('aria-expanded', String(open));
+  if (open) {
+    r.frame.src = `/labs/${r.part.src}`;
+    openSeriesRow = r;
+    setTimeout(() => r.el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 300);
+  } else {
+    try { r.frame.contentWindow.speechSynthesis.cancel(); } catch (e) { /* not loaded */ }
+    r.frame.src = 'about:blank';
+    if (openSeriesRow === r) openSeriesRow = null;
+  }
+}
+
+function buildSeriesRow(part, index) {
+  const r = { part };
+  r.el = makeEl('div', 'activity series-row');
+  r.head = makeEl('button', 'tab-button activity-head');
+  r.head.type = 'button';
+  r.head.setAttribute('aria-expanded', 'false');
+  r.head.innerHTML = `<span class="tab-button-icon">${index + 1}</span><span class="tab-button-text"><span class="tab-subtitle">Chapter ${index + 1}</span><span class="tab-title"></span></span>`;
+  r.head.querySelector('.tab-title').textContent = part.name;
+  r.box = makeEl('div', 'accordion-box');
+  r.box.innerHTML = '<div class="accordion-inner"><iframe class="series-frame" src="about:blank" allow="autoplay; fullscreen" allowfullscreen></iframe></div>';
+  r.frame = r.box.querySelector('iframe');
+  r.frame.title = `${part.name} lesson`;
+  r.head.addEventListener('click', () => setSeriesRowOpen(r, !r.box.classList.contains('expanded')));
+  r.el.append(r.head, r.box);
+  return r;
+}
+
+function renderSeries(series) {
+  activitiesList.innerHTML = "";
+  openSeriesRow = null;
+  const seg = makeEl('div', 'activity-seg');
+  const hint = makeEl('p', 'activities-hint');
+  const rows = makeEl('div', 'activities-list');
+  const tabs = series.map((s, i) => {
+    const b = makeEl('button', 'seg-btn');
+    b.type = 'button';
+    b.dataset.mode = i === 0 ? 'build' : 'explain'; // reuses the two existing tab colours
+    b.innerHTML = `${i === 0 ? ICONS.build : ICONS.understand}<span></span>`;
+    b.querySelector('span').textContent = s.tab;
+    b.addEventListener('click', () => showTab(i));
+    seg.appendChild(b);
+    return b;
+  });
+  function showTab(i) {
+    if (openSeriesRow) setSeriesRowOpen(openSeriesRow, false);
+    tabs.forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-pressed', String(j === i)); });
+    hint.textContent = `${series[i].parts.length} chapters · tap one to start`;
+    rows.innerHTML = "";
+    series[i].parts.forEach((p, j) => rows.appendChild(buildSeriesRow(p, j).el));
+  }
+  activitiesList.append(seg, hint, rows);
+  showTab(0);
+}
+
 /** Topics page: one big link per topic, each opening its own page. */
 function renderTopics(topics) {
   activitiesList.innerHTML = "";
@@ -420,12 +487,14 @@ function renderPage(item) {
   // Activities and topics pages replace the three-button layout
   const activities = Array.isArray(item.activities) ? item.activities : [];
   const topics = Array.isArray(item.topics) ? item.topics : [];
-  const ownList = activities.length > 0 || topics.length > 0;
+  const series = Array.isArray(item.series) ? item.series : [];
+  const ownList = activities.length > 0 || topics.length > 0 || series.length > 0;
   document.getElementById('buttonsGrid').classList.toggle('hidden', ownList);
   document.querySelector('.accordions-container').classList.toggle('hidden', ownList);
   activitiesList.classList.toggle('hidden', !ownList);
   if (activities.length) renderActivities(activities);
   else if (topics.length) renderTopics(topics);
+  else if (series.length) renderSeries(series);
 
   const backLink = document.getElementById('backLink');
   backLink.classList.toggle('hidden', !item.parent);
@@ -697,6 +766,7 @@ async function initializeApp() {
       extraIcon: item.extraIcon,
       activities: item.activities,
       topics: item.topics,
+      series: item.series,
       parent: item.parent,
       answers: item.answers,
       answersLabel: item.answersLabel,
