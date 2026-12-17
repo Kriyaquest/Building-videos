@@ -149,8 +149,15 @@ const scannerData = {
   "magicofmagnets": {
     title: "Magic of magnets",
     manualUrl: "",
-    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
-    explainerVideo: "",
+    // Two temporary videos; replace with proper build/explainer videos later.
+    buildVideo: "https://youtu.be/VvHiZh8nRoQ",
+    buildLabel: "Zippy V",
+    buildHeader: "🛠️ Zippy V",
+    explainerVideo: "https://youtu.be/zptl0Cn6dIo",
+    explainerLabel: "Zippy VW",
+    explainerHeader: "🛠️ Zippy VW",
+    explainerDesc: "Follow along with the step-by-step video instructions to assemble your kit components correctly.",
+    explainerIcon: "build",
     extraVideo: ""
   },
   "ballooncar": {
