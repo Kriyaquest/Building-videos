@@ -294,6 +294,43 @@ const scannerData = {
     buildVideo: "https://youtu.be/ts4lakKlitw",
     explainerVideo: "",
     extraVideo: ""
+  },
+  // Wonders of light kit: one QR page with a button per topic.
+  "wondersoflight": {
+    title: "Wonders of light",
+    manualUrl: "",
+    buildVideo: "",
+    explainerVideo: "",
+    extraVideo: "",
+    topics: [
+      { label: "Periscope", code: "periscope" },
+      { label: "Kaleidoscope", code: "kaleidoscope" },
+      { label: "Pinhole camera", code: "pinholecamera" }
+    ]
+  },
+  "periscope": {
+    title: "Periscope",
+    manualUrl: "",
+    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
+    explainerVideo: "",
+    extraVideo: "",
+    parent: "wondersoflight"
+  },
+  "kaleidoscope": {
+    title: "Kaleidoscope",
+    manualUrl: "",
+    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
+    explainerVideo: "",
+    extraVideo: "",
+    parent: "wondersoflight"
+  },
+  "pinholecamera": {
+    title: "Pinhole camera",
+    manualUrl: "",
+    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
+    explainerVideo: "",
+    extraVideo: "",
+    parent: "wondersoflight"
   }
 };
 
