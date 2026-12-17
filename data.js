@@ -303,31 +303,22 @@ const scannerData = {
     explainerVideo: "",
     extraVideo: "",
     topics: [
-      { label: "Periscope", code: "periscope" },
-      { label: "Kaleidoscope", code: "kaleidoscope" },
-      { label: "Pinhole camera", code: "pinholecamera" }
+      { label: "Pinhole camera and Newton disk", code: "pinholeandnewton" },
+      { label: "Periscope and kaleidoscope", code: "periscopeandkaleidoscope" }
     ]
   },
-  "periscope": {
-    title: "Periscope",
+  "pinholeandnewton": {
+    title: "Pinhole camera and Newton disk",
     manualUrl: "",
-    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
+    buildVideo: "https://youtu.be/Dze_ZHG9xwc",
     explainerVideo: "",
     extraVideo: "",
     parent: "wondersoflight"
   },
-  "kaleidoscope": {
-    title: "Kaleidoscope",
+  "periscopeandkaleidoscope": {
+    title: "Periscope and kaleidoscope",
     manualUrl: "",
-    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
-    explainerVideo: "",
-    extraVideo: "",
-    parent: "wondersoflight"
-  },
-  "pinholecamera": {
-    title: "Pinhole camera",
-    manualUrl: "",
-    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
+    buildVideo: "https://youtu.be/4ITr-75_ZHA",
     explainerVideo: "",
     extraVideo: "",
     parent: "wondersoflight"
