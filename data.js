@@ -146,6 +146,13 @@ const scannerData = {
     explainerVideo: "",
     extraVideo: ""
   },
+  "magicofmagnets": {
+    title: "Magic of magnets",
+    manualUrl: "",
+    buildVideo: "https://youtu.be/5Tc3EHcgYYs",
+    explainerVideo: "",
+    extraVideo: ""
+  },
   "ballooncar": {
     title: "Balloon car",
     manualUrl: "",
